@@ -1,0 +1,17 @@
+{
+  "name": "ar17",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AR17 - project-independent engineering controller/orchestrator",
+  "type": "module",
+  "bin": {
+    "ar17": "bin/ar17.js"
+  },
+  "scripts": {
+    "start": "node bin/ar17.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

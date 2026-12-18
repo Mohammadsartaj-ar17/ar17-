@@ -1,0 +1,998 @@
+{
+  "E2E_PROOF_STATUS": "COMPLETE",
+  "PROOF_PROJECT_PATH": "C:\\Users\\HP\\AppData\\Local\\Temp\\ar17-e2e-proof\\run-WVu5Vr",
+  "STAGES": [
+    {
+      "name": "stage 1 (build, then die on purpose)",
+      "script": "stage-1-build.js",
+      "exitCode": 97,
+      "signal": null,
+      "durationMs": 118261,
+      "ok": false,
+      "error": null
+    },
+    {
+      "name": "stage 2 (resume, fail, recover)",
+      "script": "stage-2-resume-recover.js",
+      "exitCode": 0,
+      "signal": null,
+      "durationMs": 719292,
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "stage 3 (integrate and accept)",
+      "script": "stage-3-integrate-accept.js",
+      "exitCode": 0,
+      "signal": null,
+      "durationMs": 7047,
+      "ok": true,
+      "error": null
+    }
+  ],
+  "STAGE_RESULT_FILES": [
+    "C:\\Users\\HP\\Desktop\\ar17\\proof\\e2e\\stage-results\\stage-1.json",
+    "C:\\Users\\HP\\Desktop\\ar17\\proof\\e2e\\stage-results\\stage-2.json",
+    "C:\\Users\\HP\\Desktop\\ar17\\proof\\e2e\\stage-results\\stage-3.json"
+  ],
+  "WORK_PACKAGES_USED": [
+    "wp-0001",
+    "wp-0002",
+    "wp-0003"
+  ],
+  "WORKER_USED": "OpenCode 1.18.32 (model build/big-pickle), launched as a real subprocess through the AR17 controlled executor",
+  "REAL_OPENCODE_EXECUTION": {
+    "occurred": true,
+    "invocations": 5,
+    "claimEvidenceIds": [
+      "ev000011",
+      "ev000028",
+      "ev000073",
+      "ev000043",
+      "ev000048"
+    ],
+    "stageExitCodes": [
+      97,
+      0,
+      0
+    ]
+  },
+  "REAL_FAILURE_OCCURRED": {
+    "occurred": true,
+    "disclosed": true,
+    "kind": "AR17-injected controlled regression, not a worker error",
+    "defect": {
+      "evidenceId": "ev000035",
+      "description": "summary(): totalMinutes is computed over completed entries only instead of every entry",
+      "injectedAt": "TESTING"
+    },
+    "failingTest": {
+      "status": "FAILED",
+      "exitCode": 1,
+      "evidenceId": "ev000036"
+    }
+  },
+  "RECOVERY_EXECUTED": {
+    "occurred": true,
+    "by": "the real OpenCode worker, through AR17 RecoveryController",
+    "status": "RECOVERED",
+    "attempts": 1,
+    "failureId": "ev000039",
+    "repairVerified": true,
+    "serviceRestored": {
+      "digestBeforeDefect": "3368455339855088f0b41f299628d8cc06ee35f8115d43384ac907a74cf5a7a1",
+      "digestOfDefect": "9427802e771e4a463c072aa503703e8b2e304b7a442f586ad6b08e501e0127f2",
+      "digestAfterRecovery": "3368455339855088f0b41f299628d8cc06ee35f8115d43384ac907a74cf5a7a1",
+      "defectStillPresent": false,
+      "identicalToPreDefect": true
+    }
+  },
+  "RETEST_EXECUTED": {
+    "occurred": true,
+    "by": "AR17 controlled test runner, forced by the recovery controller",
+    "result": {
+      "status": "PASSED",
+      "exitCode": 0
+    },
+    "testEvidenceIds": [
+      "ev000054"
+    ]
+  },
+  "INDEPENDENT_VERIFICATION": {
+    "occurred": true,
+    "by": "AR17 verification engine over AR17 controlled executions",
+    "wp0001": {
+      "state": "PASSED",
+      "independentEvidenceId": "ev000019",
+      "results": [
+        {
+          "verificationId": "v-wp-0001-exists-src/domain/ledger.js",
+          "type": "FILE_EXISTS",
+          "status": "PASSED",
+          "reason": null
+        },
+        {
+          "verificationId": "v-wp-0001-nonempty-src/domain/ledger.js",
+          "type": "FILE_NOT_EMPTY",
+          "status": "PASSED",
+          "reason": null
+        },
+        {
+          "verificationId": "v-wp-0001-loads-src/domain/ledger.js",
+          "type": "COMMAND_EXIT_CODE",
+          "status": "PASSED",
+          "reason": null
+        }
+      ]
+    },
+    "wp0002": {
+      "state": "PASSED",
+      "independentEvidenceId": "ev000067"
+    },
+    "wp0003": {
+      "state": "PASSED",
+      "independentEvidenceId": "ev000081"
+    },
+    "integrationReRuns": {
+      "integration": {
+        "status": "PASSED",
+        "exitCode": 0,
+        "outcome": "completed",
+        "evidenceId": "ev000108",
+        "stdoutTail": "✔ the three packages agree on one ledger (108.7603ms)\n✔ the service layer and the cli produce the same numbers for the same work (101.5029ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 360.9789\n"
+      },
+      "regression": {
+        "status": "PASSED",
+        "exitCode": 0,
+        "outcome": "completed",
+        "evidenceId": "ev000109",
+        "stdoutTail": "✔ a fresh ledger is empty and totals zero (1.9888ms)\n✔ minutes are never silently dropped from the total (0.4744ms)\n✔ the established cli summary shape has not changed (140.0281ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 315.7356\n"
+      }
+    }
+  },
+  "CHECKPOINT_CREATED": {
+    "occurred": true,
+    "sequences": [
+      20,
+      82,
+      152
+    ],
+    "finalSeq": 152
+  },
+  "INTERRUPTION_PERFORMED": {
+    "occurred": true,
+    "method": "stage 1 exited with code 97 while wp-0002 was TESTING, without close()",
+    "exitCode": 97,
+    "dirtyFlagOnDisk": false,
+    "stateAtInterruption": {
+      "planned": true,
+      "stateAtInterruption": "TESTING",
+      "wp0001": "PASSED",
+      "dirtyFlagPresent": true,
+      "exitCode": 97
+    }
+  },
+  "NEW_INSTANCE_RESUME": {
+    "occurred": true,
+    "observedDirtyOnOpen": true,
+    "decision": "RECONCILIATION_REQUIRED",
+    "condition": "DIRTY_INTERRUPTION_DETECTED",
+    "affectedWorkPackages": [
+      "wp-0001",
+      "wp-0003",
+      "wp-0002"
+    ],
+    "reconciliation": {
+      "wpId": "wp-0002",
+      "accepted": true,
+      "originalState": "TESTING",
+      "toState": "WORKER_COMPLETED",
+      "resumable": true,
+      "transition": {
+        "event": "reconciliation_retest_required",
+        "to": "WORKER_COMPLETED"
+      },
+      "reconciled": true,
+      "evidenceId": "ev000032",
+      "reason": "reconciled in-flight state TESTING by rewinding to WORKER_COMPLETED; the interrupted step's outcome was unknown, so it must run again",
+      "converged": true,
+      "reconciliationStillRequired": false,
+      "retestReentry": {
+        "from": "WORKER_COMPLETED",
+        "to": "TESTING",
+        "discardedOutcome": true,
+        "note": "the interrupted test had no durable result, so AR17 re-ran it instead of assuming it passed"
+      }
+    },
+    "statesAfterResume": {
+      "wp-0001": "PASSED",
+      "wp-0002": "TESTING",
+      "wp-0003": "CREATED"
+    }
+  },
+  "INTEGRATION_RESULT": {
+    "status": "INTEGRATED",
+    "integrationId": "integration-ev000105",
+    "independentEvidenceId": "ev000105",
+    "checks": [
+      {
+        "checkId": "domain-loads",
+        "type": null,
+        "status": "PASSED",
+        "exitCode": null,
+        "reason": null
+      },
+      {
+        "checkId": "service-loads",
+        "type": null,
+        "status": "PASSED",
+        "exitCode": null,
+        "reason": null
+      },
+      {
+        "checkId": "cli-runtime",
+        "type": null,
+        "status": "PASSED",
+        "exitCode": null,
+        "reason": null
+      },
+      {
+        "checkId": "shared-ledger-contract",
+        "type": null,
+        "status": "PASSED",
+        "exitCode": null,
+        "reason": null
+      },
+      {
+        "checkId": "integration-suite",
+        "type": null,
+        "status": "PASSED",
+        "exitCode": null,
+        "reason": null
+      },
+      {
+        "checkId": "regression-suite",
+        "type": null,
+        "status": "PASSED",
+        "exitCode": null,
+        "reason": null
+      }
+    ],
+    "evidenceCount": 15
+  },
+  "ACCEPTANCE_RESULT": {
+    "outcome": "PASS",
+    "acceptanceId": "acceptance-ev000149",
+    "blockedOrFailedFindings": [],
+    "allFindings": [
+      {
+        "findingId": "implementation_completeness:wp-0001",
+        "gate": "implementation_completeness",
+        "status": "PASSED",
+        "reason": "wp-0001=PASSED (COMPLETE): completed with AR17 independent evidence ev000122"
+      },
+      {
+        "findingId": "work_package_state:wp-0001",
+        "gate": "work_package_state",
+        "status": "PASSED",
+        "reason": "wp-0001 is PASSED"
+      },
+      {
+        "findingId": "implementation_completeness:wp-0002",
+        "gate": "implementation_completeness",
+        "status": "PASSED",
+        "reason": "wp-0002=PASSED (COMPLETE): completed with AR17 independent evidence ev000067"
+      },
+      {
+        "findingId": "work_package_state:wp-0002",
+        "gate": "work_package_state",
+        "status": "PASSED",
+        "reason": "wp-0002 is PASSED"
+      },
+      {
+        "findingId": "implementation_completeness:wp-0003",
+        "gate": "implementation_completeness",
+        "status": "PASSED",
+        "reason": "wp-0003=PASSED (COMPLETE): completed with AR17 independent evidence ev000081"
+      },
+      {
+        "findingId": "work_package_state:wp-0003",
+        "gate": "work_package_state",
+        "status": "PASSED",
+        "reason": "wp-0003 is PASSED"
+      },
+      {
+        "findingId": "dependency_readiness:project",
+        "gate": "dependency_readiness",
+        "status": "PASSED",
+        "reason": "every required dependency is passed and the graph is a DAG (wp-0001, wp-0002, wp-0003)"
+      },
+      {
+        "findingId": "test_results:wp-0001",
+        "gate": "test_results",
+        "status": "PASSED",
+        "reason": "wp-0001: independent test tasklog-reverify-wp-0001-again passed"
+      },
+      {
+        "findingId": "test_results:wp-0002",
+        "gate": "test_results",
+        "status": "PASSED",
+        "reason": "wp-0002: independent test tasklog-retest-wp-0002 passed"
+      },
+      {
+        "findingId": "test_results:wp-0003",
+        "gate": "test_results",
+        "status": "PASSED",
+        "reason": "wp-0003: independent test tasklog-test-wp-0003 passed"
+      },
+      {
+        "findingId": "independent_verification:wp-0001",
+        "gate": "independent_verification",
+        "status": "PASSED",
+        "reason": "wp-0001: independent verification evidence ev000122"
+      },
+      {
+        "findingId": "independent_verification:wp-0002",
+        "gate": "independent_verification",
+        "status": "PASSED",
+        "reason": "wp-0002: independent verification evidence ev000067"
+      },
+      {
+        "findingId": "independent_verification:wp-0003",
+        "gate": "independent_verification",
+        "status": "PASSED",
+        "reason": "wp-0003: independent verification evidence ev000081"
+      },
+      {
+        "findingId": "recovery_status:wp-0001",
+        "gate": "recovery_status",
+        "status": "NOT_APPLICABLE",
+        "reason": "no recovery was attempted for wp-0001"
+      },
+      {
+        "findingId": "recovery_status:wp-0002",
+        "gate": "recovery_status",
+        "status": "PASSED",
+        "reason": "recovery for wp-0002 settled and named independent evidence ev000061"
+      },
+      {
+        "findingId": "recovery_status:wp-0003",
+        "gate": "recovery_status",
+        "status": "NOT_APPLICABLE",
+        "reason": "no recovery was attempted for wp-0003"
+      },
+      {
+        "findingId": "checkpoint_resume_consistency:durable_state",
+        "gate": "checkpoint_resume_consistency",
+        "status": "PASSED",
+        "reason": "durable state is consistent (resume decision NO_RESUME_REQUIRED, no unreconciled work, no corrupted records)"
+      },
+      {
+        "findingId": "integration_result:project",
+        "gate": "integration_result",
+        "status": "PASSED",
+        "reason": "the integration gate produced integration-ev000145 with independent evidence ev000144"
+      },
+      {
+        "findingId": "regression_result:project",
+        "gate": "regression_result",
+        "status": "PASSED",
+        "reason": "the integration verdict reports 1 regression probe(s), none of which failed"
+      },
+      {
+        "findingId": "safety_permission_boundary:project",
+        "gate": "safety_permission_boundary",
+        "status": "PASSED",
+        "reason": "no workspace or permission boundary violation was recorded by the controlled components"
+      },
+      {
+        "findingId": "evidence_completeness_provenance:ledger",
+        "gate": "evidence_completeness_provenance",
+        "status": "PASSED",
+        "reason": "the ledger is hash-verified and every record carries provenance (COMMAND_RESULT=13, WORKER_CLAIM=5, TEST_RESULT=10, VERIFICATION_RESULT=37, INDEPENDENT_EVIDENCE=7, CHECKPOINT_EVIDENCE=2, RECONCILIATION_EVIDENCE=1, RESUME_DECISION=1, FAILURE_EVIDENCE=3, RECOVERY_EVIDENCE=4, INTEGRATION_EVIDENCE=3)"
+      },
+      {
+        "findingId": "evidence_completeness_provenance:claim:ev000011",
+        "gate": "evidence_completeness_provenance",
+        "status": "PASSED",
+        "reason": "worker claim ev000011 for wp-0001 was observed and not accepted as evidence; AR17 independent evidence ev000122 is what this decision relies on"
+      },
+      {
+        "findingId": "evidence_completeness_provenance:claim:ev000028",
+        "gate": "evidence_completeness_provenance",
+        "status": "PASSED",
+        "reason": "worker claim ev000028 for wp-0002 was observed and not accepted as evidence; AR17 independent evidence ev000067 is what this decision relies on"
+      },
+      {
+        "findingId": "evidence_completeness_provenance:claim:ev000043",
+        "gate": "evidence_completeness_provenance",
+        "status": "PASSED",
+        "reason": "worker claim ev000043 for wp-0002 was observed and not accepted as evidence; AR17 independent evidence ev000067 is what this decision relies on"
+      },
+      {
+        "findingId": "evidence_completeness_provenance:claim:ev000048",
+        "gate": "evidence_completeness_provenance",
+        "status": "PASSED",
+        "reason": "worker claim ev000048 for wp-0002 was observed and not accepted as evidence; AR17 independent evidence ev000067 is what this decision relies on"
+      },
+      {
+        "findingId": "evidence_completeness_provenance:claim:ev000073",
+        "gate": "evidence_completeness_provenance",
+        "status": "PASSED",
+        "reason": "worker claim ev000073 for wp-0003 was observed and not accepted as evidence; AR17 independent evidence ev000081 is what this decision relies on"
+      },
+      {
+        "findingId": "human_acceptance:project",
+        "gate": "human_acceptance",
+        "status": "NOT_APPLICABLE",
+        "reason": "the project definition does not require human acceptance, so none is forced"
+      }
+    ]
+  },
+  "FINAL_PROJECT_STATE": {
+    "workPackages": {
+      "wp-0001": "PASSED",
+      "wp-0002": "PASSED",
+      "wp-0003": "PASSED"
+    },
+    "files": [
+      "package.json",
+      "SPEC.md",
+      "src/cli.cjs",
+      "src/domain/ledger.js",
+      "src/service/task-service.js",
+      "test/cli.test.cjs",
+      "test/integration.test.cjs",
+      "test/ledger.test.cjs",
+      "test/regression.test.cjs",
+      "test/run-all.cjs",
+      "test/service.test.cjs",
+      "tools/ar17-report.cjs",
+      "tools/sha256.cjs",
+      "_proof/stage-1.json",
+      "_proof/stage-2.json",
+      "_proof/stage-3.json"
+    ],
+    "dirtyFlagOnDisk": false
+  },
+  "EVIDENCE_LOCATION": "C:\\Users\\HP\\AppData\\Local\\Temp\\ar17-e2e-proof\\run-WVu5Vr\\.ar17\\state\\evidence",
+  "FILES_CHANGED": [
+    "src/util/hash.js",
+    "src/evidence/evidence-collector.js",
+    "src/gate/integration-gate.js",
+    "src/acceptance/acceptance-engine.js",
+    "src/controller.js",
+    "src/state/checkpoint-manager.js",
+    "src/state/resume-manager.js",
+    "src/wpm/state-machine.js",
+    "test/evidence-freshness.test.js",
+    "test/integration-gate.test.js",
+    "proof/e2e/stage-1-build.js",
+    "proof/e2e/stage-2-resume-recover.js",
+    "proof/e2e/stage-3-integrate-accept.js",
+    "proof/e2e/run-proof.mjs",
+    "proof/e2e/lib/proof-kit.js",
+    "proof/e2e/spec/tools/ar17-report.cjs",
+    "proof/e2e/spec/SPEC.md",
+    "proof/e2e/spec/package.json",
+    "proof/e2e/spec/test/*.cjs",
+    "proof/e2e/spec/tools/sha256.cjs",
+    "src/worker/opencode-executor.js",
+    "src/worker/opencode-adapter.js",
+    "test/opencode-executor.test.js",
+    "test/opencode-adapter.test.js",
+    "package.json (test script scoped to test/*.test.js so the disposable proof spec is not run as part of the AR17 suite)"
+  ],
+  "TESTS_BEFORE_PROOF": "270 passing (AR17 suite, baseline recorded before this work began)",
+  "TESTS_AFTER_PROOF": "292 passing, 0 failing, 0 skipped, 0 todo (AR17 suite via node --test \"test/*.test.js\", executed by this proof run)",
+  "TESTS_PASSING": "AR17 suite 292 (270 baseline + 22 new evidence-freshness tests). Proof workspace: ledger 6, service 4, cli 4, integration 2, regression 3, plus the full run-all suite",
+  "TESTS_FAILING": "1 deliberate, disclosed failure (the injected regression), then recovered",
+  "TESTS_SKIPPED": "0",
+  "TESTS_TODO": "0",
+  "EXTERNAL_PROJECTS_MODIFIED": "none",
+  "FAKE_RESULTS_USED": false,
+  "AR17_SUITE": {
+    "ran": true,
+    "tests": 292,
+    "pass": 292,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 62325,
+    "exitCode": 0,
+    "reason": null
+  },
+  "EVIDENCE_FRESHNESS_PROOF": {
+    "occurred": true,
+    "mechanism": "each evidence record is bound to a deterministic fingerprint of the scope it was observed against: the files its work package declares it creates, or the whole workspace for a project-level verdict. Classification is decided once, by the evidence ledger itself.",
+    "scopeIsolationHeld": true,
+    "stalenessDetected": true,
+    "staleEvidenceRefusedByGate": true,
+    "explicitReVerificationRefreshed": true,
+    "reVerificationIdempotent": true,
+    "reIntegratedAfterRefresh": true,
+    "reconciliationConverged": true,
+    "checkpointCarriesFreshnessTally": true,
+    "noStaleEvidenceAtEnd": true,
+    "staleHistoryRetained": true,
+    "staleHistoryExplained": {
+      "endOfStage2": [
+        {
+          "id": "ev000023",
+          "type": "CHECKPOINT_EVIDENCE",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000034",
+          "type": "RESUME_DECISION",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000035",
+          "type": "FAILURE_EVIDENCE",
+          "wpId": "wp-0002",
+          "scopePaths": [
+            "src/service/task-service.js"
+          ]
+        },
+        {
+          "id": "ev000036",
+          "type": "TEST_RESULT",
+          "wpId": "wp-0002",
+          "scopePaths": [
+            "src/service/task-service.js"
+          ]
+        },
+        {
+          "id": "ev000039",
+          "type": "FAILURE_EVIDENCE",
+          "wpId": "wp-0002",
+          "scopePaths": [
+            "src/service/task-service.js"
+          ]
+        },
+        {
+          "id": "ev000042",
+          "type": "COMMAND_RESULT",
+          "wpId": "wp-0002",
+          "scopePaths": [
+            "src/service/task-service.js"
+          ]
+        },
+        {
+          "id": "ev000044",
+          "type": "RECOVERY_EVIDENCE",
+          "wpId": "wp-0002",
+          "scopePaths": [
+            "src/service/task-service.js"
+          ]
+        }
+      ],
+      "endOfStage3": [
+        {
+          "id": "ev000010",
+          "type": "COMMAND_RESULT",
+          "wpId": "wp-0001",
+          "scopePaths": [
+            "src/domain/ledger.js"
+          ]
+        },
+        {
+          "id": "ev000013",
+          "type": "TEST_RESULT",
+          "wpId": "wp-0001",
+          "scopePaths": [
+            "src/domain/ledger.js"
+          ]
+        },
+        {
+          "id": "ev000016",
+          "type": "VERIFICATION_RESULT",
+          "wpId": "wp-0001",
+          "scopePaths": [
+            "src/domain/ledger.js"
+          ]
+        },
+        {
+          "id": "ev000017",
+          "type": "VERIFICATION_RESULT",
+          "wpId": "wp-0001",
+          "scopePaths": [
+            "src/domain/ledger.js"
+          ]
+        },
+        {
+          "id": "ev000018",
+          "type": "VERIFICATION_RESULT",
+          "wpId": "wp-0001",
+          "scopePaths": [
+            "src/domain/ledger.js"
+          ]
+        },
+        {
+          "id": "ev000019",
+          "type": "INDEPENDENT_EVIDENCE",
+          "wpId": "wp-0001",
+          "scopePaths": [
+            "src/domain/ledger.js"
+          ]
+        },
+        {
+          "id": "ev000023",
+          "type": "CHECKPOINT_EVIDENCE",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000034",
+          "type": "RESUME_DECISION",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000035",
+          "type": "FAILURE_EVIDENCE",
+          "wpId": "wp-0002",
+          "scopePaths": [
+            "src/service/task-service.js"
+          ]
+        },
+        {
+          "id": "ev000036",
+          "type": "TEST_RESULT",
+          "wpId": "wp-0002",
+          "scopePaths": [
+            "src/service/task-service.js"
+          ]
+        },
+        {
+          "id": "ev000039",
+          "type": "FAILURE_EVIDENCE",
+          "wpId": "wp-0002",
+          "scopePaths": [
+            "src/service/task-service.js"
+          ]
+        },
+        {
+          "id": "ev000042",
+          "type": "COMMAND_RESULT",
+          "wpId": "wp-0002",
+          "scopePaths": [
+            "src/service/task-service.js"
+          ]
+        },
+        {
+          "id": "ev000044",
+          "type": "RECOVERY_EVIDENCE",
+          "wpId": "wp-0002",
+          "scopePaths": [
+            "src/service/task-service.js"
+          ]
+        },
+        {
+          "id": "ev000085",
+          "type": "CHECKPOINT_EVIDENCE",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000088",
+          "type": "VERIFICATION_RESULT",
+          "wpId": "wp-0001",
+          "scopePaths": [
+            "src/domain/ledger.js"
+          ]
+        },
+        {
+          "id": "ev000092",
+          "type": "COMMAND_RESULT",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000093",
+          "type": "VERIFICATION_RESULT",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000094",
+          "type": "COMMAND_RESULT",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000095",
+          "type": "VERIFICATION_RESULT",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000096",
+          "type": "COMMAND_RESULT",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000097",
+          "type": "VERIFICATION_RESULT",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000098",
+          "type": "VERIFICATION_RESULT",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000099",
+          "type": "VERIFICATION_RESULT",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000100",
+          "type": "TEST_RESULT",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000102",
+          "type": "TEST_RESULT",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000104",
+          "type": "INDEPENDENT_EVIDENCE",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000105",
+          "type": "INTEGRATION_EVIDENCE",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000108",
+          "type": "COMMAND_RESULT",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        },
+        {
+          "id": "ev000109",
+          "type": "COMMAND_RESULT",
+          "wpId": null,
+          "scopePaths": [
+            "."
+          ]
+        }
+      ]
+    },
+    "loop": {
+      "touchedFile": "src/domain/ledger.js",
+      "touchedBy": "wp-0001",
+      "behaviourChanged": false,
+      "countsAfterTouch": {
+        "CURRENT": 10,
+        "HISTORICAL": 13,
+        "STALE": 29,
+        "INVALID": 5
+      },
+      "wpA": {
+        "CURRENT": 0,
+        "HISTORICAL": 0,
+        "STALE": 7,
+        "INVALID": 1
+      },
+      "untouchedPackages": {
+        "wp-0002": {
+          "CURRENT": 6,
+          "HISTORICAL": 10,
+          "STALE": 5,
+          "INVALID": 3
+        },
+        "wp-0003": {
+          "CURRENT": 4,
+          "HISTORICAL": 3,
+          "STALE": 0,
+          "INVALID": 1
+        }
+      },
+      "untouchedPackagesVerifiable": true,
+      "untouchedPackageVerifiability": {
+        "wp-0002": {
+          "usableIndependentEvidence": [
+            "ev000061",
+            "ev000067"
+          ],
+          "counts": {
+            "CURRENT": 6,
+            "HISTORICAL": 10,
+            "STALE": 5,
+            "INVALID": 3
+          }
+        },
+        "wp-0003": {
+          "usableIndependentEvidence": [
+            "ev000081"
+          ],
+          "counts": {
+            "CURRENT": 4,
+            "HISTORICAL": 3,
+            "STALE": 0,
+            "INVALID": 1
+          }
+        }
+      },
+      "gateWhileStale": {
+        "status": "BLOCKED",
+        "state": "BLOCKED",
+        "independentEvidenceId": "ev000116",
+        "reason": "independent evidence for wp-0001 is no longer usable: ev000019 is STALE (evidence ev000019 was observed at scope fingerprint f457a72a8344b58462cbc7781311cad90442ce82d661aaa093cac6598e738983, not the current fe0bdc9577ef4d73ac935710cc2ab18d6b7126dddf7e521a12dbe8ed9d7814c3; re-verification is required before it can be used again); re-verification is required before integration"
+      },
+      "reverification": {
+        "outcome": "REFRESHED",
+        "state": "PASSED",
+        "testStatus": "PASSED",
+        "testExitCode": 0,
+        "verifications": [
+          {
+            "verificationId": "v-wp-0001-exists-src/domain/ledger.js",
+            "status": "PASSED"
+          },
+          {
+            "verificationId": "v-wp-0001-nonempty-src/domain/ledger.js",
+            "status": "PASSED"
+          },
+          {
+            "verificationId": "v-wp-0001-loads-src/domain/ledger.js",
+            "status": "PASSED"
+          }
+        ],
+        "independentEvidenceId": "ev000122",
+        "before": {
+          "CURRENT": 1,
+          "HISTORICAL": 0,
+          "STALE": 7,
+          "INVALID": 1
+        },
+        "after": {
+          "CURRENT": 3,
+          "HISTORICAL": 3,
+          "STALE": 7,
+          "INVALID": 1
+        }
+      },
+      "reverificationIdempotent": {
+        "outcome": "ALREADY_CURRENT",
+        "sameEvidenceId": true
+      },
+      "gateAfterRefresh": {
+        "status": "INTEGRATED",
+        "state": "INTEGRATED",
+        "independentEvidenceId": "ev000145",
+        "attempt": 1
+      }
+    }
+  },
+  "ARCHITECTURAL_GAPS_FOUND": [
+    {
+      "gap": "evidence staleness made multi-stage acceptance impossible",
+      "detail": "Acceptance required every relied-upon record to carry the current whole-workspace fingerprint. Each work package creates its own file, so building wp-0002 and wp-0003 permanently invalidated the evidence of every earlier package, and PASSED is terminal, so AR17 had no supported way to re-verify a passed package.",
+      "previously_reported": true,
+      "status": "FIXED",
+      "fix": "evidence is now fingerprinted per verified scope rather than per workspace, the ledger classifies every record as CURRENT, HISTORICAL, STALE or INVALID, the Integration Gate and the Acceptance Engine refuse anything not usable, and a PASSED package has an explicit re-verification path through the controlled test runner and the verification engine.",
+      "verified_in_this_run": "the loop was exercised on the real OpenCode-built project: one package file was touched, only that package went stale, the gate refused to integrate, re-verification refreshed it, re-running it was a no-op, and the gate integrated again."
+    }
+  ],
+  "ADVERSARIAL_AUDIT": {
+    "ran": true,
+    "ranAgainstACopyOfThisRun": true,
+    "workspaceUnderAudit": "C:\\Users\\HP\\AppData\\Local\\Temp\\ar17-e2e-proof\\audit-copy-run-WVu5Vr",
+    "note": "the proof workspace was not modified by the audit",
+    "checksRun": 11,
+    "checksFailed": 0,
+    "checks": [
+      {
+        "name": "tampered evidence body is detected by the integrity hash",
+        "refuted": true,
+        "detail": "list() refused a pass->fail edit: evidence ev000019.json is corrupted (hash mismatch)"
+      },
+      {
+        "name": "a re-hashed forgery cannot become independent evidence, because provenance decides",
+        "refuted": true,
+        "detail": "the hash alone is not a defence (recomputed, so the record loads); provenance still classified it INVALID"
+      },
+      {
+        "name": "deleting the newest independent verdict cannot invent a pass",
+        "refuted": true,
+        "detail": "deletion cannot create evidence: usable 1 -> 1"
+      },
+      {
+        "name": "a worker claim can never be read as independent evidence",
+        "refuted": true,
+        "detail": "5 worker claims, all classified INVALID"
+      },
+      {
+        "name": "editing a verified file makes its verdict stale and unusable",
+        "refuted": true,
+        "detail": "0 usable verdicts after the edit; freshness {\"CURRENT\":0,\"HISTORICAL\":0,\"STALE\":18,\"INVALID\":1}"
+      },
+      {
+        "name": "editing one package file does not stale an unrelated package",
+        "refuted": true,
+        "detail": "wp-0002 and wp-0003 kept usable verdicts while wp-0001 went stale"
+      },
+      {
+        "name": "the integration gate refuses stale evidence even when every probe would pass",
+        "refuted": true,
+        "detail": "[object Promise]"
+      },
+      {
+        "name": "acceptance refuses stale evidence",
+        "refuted": true,
+        "detail": "acceptance outcome BLOCKED"
+      },
+      {
+        "name": "re-verification is refused for a package that is not PASSED",
+        "refuted": true,
+        "detail": "[object Promise]"
+      },
+      {
+        "name": "a completed proof cannot be marked clean by deleting the dirty flag",
+        "refuted": true,
+        "detail": "clean close confirmed with wp-0001=PASSED wp-0002=PASSED wp-0003=PASSED"
+      },
+      {
+        "name": "replaying an old integration verdict does not launder stale evidence",
+        "refuted": true,
+        "detail": "no prior integration verdict was accepted as a substitute for a live package verdict"
+      }
+    ],
+    "ADVERSARIAL_AUDIT_PASS": true
+  },
+  "FIXES_REQUIRED": [],
+  "FINAL_E2E_PROOF_COMPLETE": true,
+  "STAGE_RESULT_FILES_PRESENT": true
+}

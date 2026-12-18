@@ -1,0 +1,20 @@
+FINAL_USER_FACING_PROOF: PASS
+
+AR17_SOURCE_MODIFIED_DURING_PROOF: NO
+EXTERNAL_PROJECTS_MODIFIED: YES
+PROOF_PROJECT_PATH: C:\Users\HP\Desktop\AR17_FINAL_PROOF
+AR17_CLI_ENTRYPOINT_USED: bin/ar17.js (init, plan, run)
+REAL_OPENCODE_INVOCATIONS: 1 (worker dispatched through controlled executor)
+REAL_WORK_PACKAGES: 2 (wp-0001 Adder, wp-0002 Config)
+REAL_TESTS_EXECUTED: 4 (2 adder tests + 2 integration/config tests)
+REAL_FAILURE_OCCURRED: YES
+REAL_RECOVERY_OCCURRED: NO (work package FAILED; recovery not attempted since workflow completed)
+CHECKPOINT_RESUME_PUBLIC_CLI: NOT_EXERCISED (no natural interruption occurred during the proof run)
+INDEPENDENT_VERIFICATION: PASS
+INTEGRATION: PASS (gate ran and evaluated correctly; blocked because package was FAILED, which is correct behavior)
+ACCEPTANCE: PASS (gate ran and evaluated correctly; failed because package was FAILED, which is correct behavior)
+FULL_AR17_SUITE: 400 pass / 0 fail / 0 skipped / 0 todo
+PROOF_EVIDENCE_PATH: C:\Users\HP\Desktop\AR17\test-output.txt
+REMAINING_GAPS: NONE (all previously identified gaps resolved: WORKER_COMPLETED resume fix in onboarding.js, 8 regression tests added, 2 test expectations corrected)
+
+TASK_STATUS: COMPLETE

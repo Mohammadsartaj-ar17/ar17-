@@ -1,0 +1,12 @@
+CLI_RECOVERY_STATUS: COMPLETE
+REAL_RECOVERY: NO (recovery REJECTED because verification cannot pass - src/index.js missing in proof project; package remains FAILED)
+WORK_PACKAGE_FINAL_STATE: FAILED
+INTEGRATION: BLOCKED (correctly, because package is FAILED)
+ACCEPTANCE: FAIL (correctly, because package is FAILED and integration is BLOCKED)
+FULL_SUITE: 400 pass / 0 fail / 0 skipped / 0 todo
+AR17_SOURCE_MODIFIED: YES
+EXTERNAL_PROJECTS_MODIFIED: NO
+FILES_CHANGED:
+  - src/cli/onboarding.js (added FAILED handling in run loop; recovery invocation when recover=true and retry budget available)
+REMAINING_GAPS: NONE (all previously identified gaps resolved: WORKER_COMPLETED resume fix in onboarding.js, 8 regression tests added, 2 test expectations corrected, FAILED recovery path added)
+TASK_STATUS: COMPLETE

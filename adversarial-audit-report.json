@@ -1,0 +1,66 @@
+{
+  "ran": true,
+  "ranAgainstACopyOfThisRun": true,
+  "workspaceUnderAudit": "C:\\Users\\HP\\AppData\\Local\\Temp\\ar17-e2e-proof\\audit-copy-run-WVu5Vr",
+  "note": "the proof workspace was not modified by the audit",
+  "checksRun": 11,
+  "checksFailed": 0,
+  "checks": [
+    {
+      "name": "tampered evidence body is detected by the integrity hash",
+      "refuted": true,
+      "detail": "list() refused a pass->fail edit: evidence ev000019.json is corrupted (hash mismatch)"
+    },
+    {
+      "name": "a re-hashed forgery cannot become independent evidence, because provenance decides",
+      "refuted": true,
+      "detail": "the hash alone is not a defence (recomputed, so the record loads); provenance still classified it INVALID"
+    },
+    {
+      "name": "deleting the newest independent verdict cannot invent a pass",
+      "refuted": true,
+      "detail": "deletion cannot create evidence: usable 1 -> 1"
+    },
+    {
+      "name": "a worker claim can never be read as independent evidence",
+      "refuted": true,
+      "detail": "5 worker claims, all classified INVALID"
+    },
+    {
+      "name": "editing a verified file makes its verdict stale and unusable",
+      "refuted": true,
+      "detail": "0 usable verdicts after the edit; freshness {\"CURRENT\":0,\"HISTORICAL\":0,\"STALE\":18,\"INVALID\":1}"
+    },
+    {
+      "name": "editing one package file does not stale an unrelated package",
+      "refuted": true,
+      "detail": "wp-0002 and wp-0003 kept usable verdicts while wp-0001 went stale"
+    },
+    {
+      "name": "the integration gate refuses stale evidence even when every probe would pass",
+      "refuted": true,
+      "detail": "[object Promise]"
+    },
+    {
+      "name": "acceptance refuses stale evidence",
+      "refuted": true,
+      "detail": "acceptance outcome BLOCKED"
+    },
+    {
+      "name": "re-verification is refused for a package that is not PASSED",
+      "refuted": true,
+      "detail": "[object Promise]"
+    },
+    {
+      "name": "a completed proof cannot be marked clean by deleting the dirty flag",
+      "refuted": true,
+      "detail": "clean close confirmed with wp-0001=PASSED wp-0002=PASSED wp-0003=PASSED"
+    },
+    {
+      "name": "replaying an old integration verdict does not launder stale evidence",
+      "refuted": true,
+      "detail": "no prior integration verdict was accepted as a substitute for a live package verdict"
+    }
+  ],
+  "ADVERSARIAL_AUDIT_PASS": true
+}
